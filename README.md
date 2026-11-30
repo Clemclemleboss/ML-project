@@ -13,7 +13,7 @@ A Machine Learning surrogate model to predict the tensile mechanical response (b
 ## 📁 Repository Structure
 
 ```text
-Group_XX_DS_Project/
+ML_Project/
 ├── requirements.txt            # Package dependencies
 ├── notebooks/
 │   └── project_pipeline.ipynb  # Main project notebook (data engineering, baseline & models)
