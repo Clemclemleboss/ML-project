@@ -17,9 +17,15 @@ The NIMS MatNavi dataset contains 437 rotating-bending fatigue tests and 25 nume
 
 ## Run the Week 2 notebook:
 
-1. Install Jupyter, NumPy, pandas, Matplotlib, and scikit-learn in your Python environment.
-2. Open the Week 2 notebook and use the repository root as its working directory. The notebook reads the included source data from `data/Kaggledata.csv`.
-3. Run all cells to regenerate `fatigue_clean.csv` and compute the baseline results.
+The baseline results below were reproduced with Python 3.11.9 and the versions in (requirements.txt)
+
+Instal this package 
+```bash
+python3.11 -m venv "$HOME/.venvs/ml-project"
+source "$HOME/.venvs/ml-project/bin/activate"
+python -m pip install -r requirements.txt
+python -m ipykernel install --user --name ml-project --display-name "Python (ML-project)"
+```
 
 ## Week 2 (Baseline):
 
