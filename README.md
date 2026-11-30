@@ -18,7 +18,7 @@ ML_Project/
 ├── notebooks/
 │   └── project_pipeline.ipynb  # Main project notebook (data engineering, baseline & models)
 ├── report/
-│   └── Report_Group_XX.pdf     # Technical report
+│   └── Report_ML_poject.pdf     # Technical report
 ├── ai_governance/
 │   ├── CONTRIBUTIONS.md        # Team ownership matrix
 │   ├── PROMPT_LOG.md           # Prompt engineering log
