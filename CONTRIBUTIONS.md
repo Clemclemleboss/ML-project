@@ -8,7 +8,8 @@
 
 ## Clément:
 
-* initial work plan redaction
+* initial data exploration
+* 
 
 
 
@@ -17,4 +18,5 @@
 ## César:
 
 * topic choice
+* reports
 
