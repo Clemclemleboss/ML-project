@@ -25,11 +25,13 @@ A Machine Learning model to predict the fatigue strength of steels directly from
 ML_Project/
 ├── requirements.txt                    # Package dependencies
 ├── notebooks/
-│   ├── ML_project_fatigue_full.ipynb   # Main project notebook (data preparation, baseline, models, final evaluation)
+│   ├── week2_data_preparation_baseline.ipynb   # (data preparation, baseline)
+|   |── week3_model_development.ipynb   # model selection
+|   ├── week4_final_evaluation.ipynb    # final evaluation
 │   ├── Kaggledata.csv                  # Raw dataset
 │   └── fatigue_clean.csv               # Cleaned dataset (created by the notebook)
 ├── report/
-│   └── Report_ML_project.pdf           # Technical report
+│   └── ML_Project_Final_Report.pdf           # Technical report
 ├── ai_governance/
 │   ├── CONTRIBUTIONS.md                # Team ownership matrix
 │   ├── PROMPT_LOG.md                   # Prompt engineering log
