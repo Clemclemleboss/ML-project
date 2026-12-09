@@ -22,16 +22,79 @@ reel
 
 embelli
 
-Phase 1 : Cadrage du sujet et recherche de données (Week 1)
-1. Recherche de sujet et de datasets (première piste)« Pour mon projet de Machine Learning en groupe (en lien avec ma majeure), je cherche un sujet concret de prédiction ou de classification avec un dataset tabulaire propre, complet et libre d'accès (Kaggle, UCI ou Hugging Face). Idéalement, on aimerait modéliser le comportement mécanique d'une éprouvette en traction (prédire une propriété ou une courbe de déformation à partir de la géométrie et des paramètres matériaux). Tu peux me proposer des jeux de données publics qui collent à ce besoin ? »
-2. Vérification des sources« Peux-tu me donner les liens directs vers ces datasets ainsi que la description précise de leurs variables (features et cible potentielle) ? »
-3. Évaluation critique d'un dataset scientifique« J'ai trouvé ce dataset de l'EPFL : [https://resslab-hub.epfl.ch/materials/cyclic-coupons](https://resslab-hub.epfl.ch/materials/cyclic-coupons). D'après sa structure, est-ce qu'il est exploitable directement pour un problème de régression/classification classique vu en TD, ou est-ce que le format des essais cycliques va nous bloquer ? »
-4. Récupération et inspection des données« Comment je peux récupérer proprement les fichiers de ce dépôt ? »(Une fois téléchargé) : « Voici le dossier avec les données nettoyées. Fais-moi un résumé rapide des dimensions (nombre d'observations $n$, nombre de features $d$), des types de variables et des éventuelles valeurs manquantes. »
-5. Pivot stratégique (changement de sujet pour un dataset plus adapté)« Finalement, ce dataset est trop complexe à mettre en forme par rapport au temps qu'on a et aux méthodes vues en cours. On va pivoter sur un sujet toujours lié à notre majeure, mais avec un dataset tabulaire prêt à l'emploi sur Kaggle ou Hugging Face (peu de valeurs manquantes, une cible claire pour de la régression ou classification). Propose-moi 3 pistes simples et solides avec les liens associés. »
-6. Validation du nouveau dataset et rédaction du cahier des charges (Week 1)« On part sur ce fichier CSV. Peux-tu vérifier qu'il n'y a pas de piège évident (déséquilibre extrême de classes, fuite de données dans les colonnes, identifiants inutiles) ? »« Parfait. Rédige la trame de notre Project Specification (Week 1) en anglais, en suivant strictement les 10 points demandés dans la consigne (Context, Problem Statement, Dataset Description, ML Task, Baseline Strategy, Evaluation Strategy...). Reste sobre et factuel. »Phase 2 : Préparation des données et Baseline (Week 2)
-7. Lancement du Notebook : Exploration, Split et Baseline« Je te joins les énoncés de nos TD de Machine Learning pour que tu voies exactement les méthodes et librairies (scikit-learn) qu'on utilise en cours. On va construire notre Jupyter Notebook étape par étape en commençant par la Week 2.Voici la marche à suivre que je veux implémenter dans le code :Chargement et exploration rapide (analyse de la distribution de la cible, corrélations, valeurs manquantes).Séparation stricte en train / test (avec stratification si classification) avant toute transformation pour éviter tout data leakage.Création d'un Pipeline de prétraitement (imputation + StandardScaler / encodage) et d'un modèle baseline simple (Régression Logistique / Linéaire ou Arbre de décision simple) évalué par validation croisée (5-fold CV) sur le train.Écris le code proprement et ajoute de courtes cellules Markdown entre chaque bloc pour documenter nos choix. »
-8. Ajustement aux stricts outils du cours« Dans le code que tu viens de générer, remplace les deux fonctions de prétraitement/modélisation avancées par les équivalents classiques qu'on a vus dans les TD (par exemple SimpleImputer, OneHotEncoder et une LogisticRegression standard). Ajoute une brève interprétation des métriques obtenues par notre baseline pour servir de point de référence. »
-Phase 3 : Sélection de variables et optimisation des modèles (Week 3)
-9. Expérimentation et Feature Selection (protocole du LAB 4)« On passe à la Week 3 dans la continuité du notebook. Je veux comparer 3 modèles vus en cours (par exemple : Random Forest, SVM/MLP et Gradient Boosting ou Régression régularisée) face à notre baseline, en appliquant une démarche rigoureuse :Tester les modèles via Pipeline et validation croisée sur le jeu d'entraînement uniquement.Appliquer les méthodes de Feature Selection vues au LAB 4 (un filtre comme SelectKBest, un wrapper comme RFE, et une méthode embarquée type Lasso $L_1$ ou importance des arbres), toujours à l'intérieur de la cross-validation pour éviter le biais de sélection.Faire un réglage d'hyperparamètres (GridSearchCV ou RandomizedSearchCV) sur les deux meilleurs candidats.Génère le code correspondant avec des graphiques comparatifs clairs et des cellules Markdown qui justifient rationnellement le choix du modèle final sur la base des scores de validation. »
-Phase 4 : Évaluation finale et consolidation du Notebook (Week 4)
-10. Évaluation finale sur le Test Set et analyse d'erreurs« Pour la Week 4, on fige notre meilleur pipeline issu de la validation croisée. Écris le code pour :Ré-entraîner ce modèle optimal sur l'ensemble du jeu d'entraînement (X_train).L'évaluer une seule fois sur le jeu de test (X_test) et comparer le score final à celui de la baseline.Afficher une matrice de confusion (ou un graphique résidus/prédictions) et analyser les principales erreurs du modèle ainsi que l'importance des variables retenues. »11. Assemblage et nettoyage rédactionnel final« Regroupe l'ensemble des étapes (Week 2 à Week 4) dans un seul Jupyter Notebook cohérent, exécutable de haut en bas sans erreur. Vérifie que les cellules Markdown adoptent un ton d'étudiant ingénieur : concis, direct, sans blabla inutile, en justifiant simplement chaque choix technique (split, métrique, feature selection, choix du modèle) par les résultats chiffrés obtenus. »
+PROMPT 0 - CONTEXTE
+Je fais un projet de machine learning en Python (pandas, numpy, matplotlib, scikit-learn uniquement). Dataset : Kaggledata.csv (fatigue des aciers NIMS, Agrawal et al. 2014), 437 lignes. Colonnes : "Sl. No." (numéro de ligne), 25 entrées numériques (composition C, Si, Mn, P, S, Ni, Cr, Cu, Mo ; traitement thermique NT, THT, THt, THQCr, CT, Ct, DT, Dt, QmT, TT, Tt, TCr ; RedRatio, dA, dB, dC) et la cible "Fatigue" en MPa (résistance à la fatigue à 10^7 cycles, flexion rotative). C'est une régression. Écris le code dans un notebook Jupyter, une cellule markdown courte en anglais après chaque cellule de code pour expliquer et commenter le résultat. Reste simple, n'utilise que des outils classiques de scikit-learn, et dis-moi si tu as un doute avant d'avancer. Je te donne les étapes une par une.
+
+PROMPT 1 - AUDIT DES DONNÉES
+- charge le csv, affiche shape, head et info
+- compte les valeurs manquantes sur tout le tableau
+- compte les lignes dupliquées (sans la colonne Sl. No.)
+- compte les lignes qui ont exactement les mêmes entrées mais une Fatigue différente
+- affiche min / mean / max de chaque colonne
+- pour les colonnes de température (NT, THT, CT, DT, QmT, TT), affiche les valeurs sous 100 °C et leur nombre ; vérifie que quand CT = 30 alors Ct = 0, et quand TT = 30 alors Tt = 0
+- calcule la somme des éléments chimiques (min et max) pour vérifier que c'est cohérent pour des aciers faiblement alliés
+- trace un boxplot par colonne dans une grille
+- affiche les 5 plus grandes valeurs de RedRatio ; pour l'acier à RedRatio = 5530, compare sa Fatigue à celle des aciers de la même série (NT = 870, THT = 845, Ni > 1.5, Mo > 0.1), groupés par TT
+Conclus pour chaque point si on garde ou si on supprime.
+
+PROMPT 2 - ANALYSE DESCRIPTIVE
+- histogramme de Fatigue (30 bins) + describe()
+- crée une colonne "family" à partir du traitement : "carburized" si CT > 30, sinon "hardened and tempered" si THT > 30, sinon "normalized". Elle ne sera pas une entrée du modèle, seulement pour l'analyse et le split
+- affiche count/min/mean/max de Fatigue par famille et un histogramme superposé coloré par famille
+- trace en barres horizontales la corrélation de chaque entrée avec Fatigue
+- crée un identifiant d'acier "steel_id" : deux lignes sont le même acier si elles ont les mêmes C, Si, Mn, P, S, Ni, Cr, Cu, Mo, RedRatio, dA, dB, dC (groupby + ngroup). Affiche le nombre d'aciers différents et la répartition du nombre de lignes par acier
+
+PROMPT 3 - NETTOYAGE ET SPLIT
+- supprime seulement Sl. No., sauvegarde fatigue_clean.csv
+- ne scale pas ici, ce sera fait dans un pipeline
+- fais un split train / validation / test 70/15/15 PAR ACIER et pas par ligne : fais une Series avec une ligne par steel_id et sa famille, puis train_test_split sur les steel_id avec test_size=0.15, stratify=famille, random_state=42 ; puis un deuxième train_test_split sur le reste avec test_size=0.15/0.85, stratify, random_state=42. Chaque ligne va dans le set de son acier
+- affiche un tableau avec le nombre de lignes par famille dans chaque set, le total, le % et le nombre d'aciers ; vérifie qu'aucun acier n'est partagé entre deux sets
+- prépare X_train, y_train, X_val, y_val, X_test, y_test avec les 25 entrées
+
+PROMPT 4 - BASELINE
+- écris une fonction scores qui renvoie RMSE (MPa), RMSE / moyenne (%) et R²
+- modèle de référence : une petite classe MeanValue qui prédit toujours la moyenne de y_train
+- baseline : Pipeline(StandardScaler, LinearRegression), entraînée sur le train
+- tableau des scores des deux modèles sur train et validation
+- scatter prédit vs réel sur la validation, coloré par famille, avec la diagonale ; RMSE et erreur moyenne par famille
+- barres horizontales des coefficients de la régression, commente CT et DT
+- sur train + validation, compare une cross validation 5 folds KFold(shuffle=True, random_state=0) et une GroupKFold(5) avec groups=steel_id (scoring neg RMSE). Conclus sur le choix du split
+
+PROMPT 5 - CHOIX DU MODÈLE
+Fixe les règles AVANT les résultats et écris-les dans une cellule markdown :
+1. chaque modèle est réglé avec GridSearchCV, cv=GroupKFold(5), groups=steel_id du train, sur le train seulement, scoring neg RMSE
+2. on garde le modèle qui a le plus petit RMSE sur la validation, et on vérifie que la CV donne le même classement
+3. le test n'est pas utilisé
+Modèles (scaler dans le pipeline pour ceux qui en ont besoin) et grilles :
+- LinearRegression (aucun paramètre)
+- PolynomialFeatures + LinearRegression : degree 1, 2, 3
+- DecisionTreeRegressor(random_state=0) : max_depth 2,3,4,5,6,8,10,None ; min_samples_leaf 1,2,5,10
+- KNeighborsRegressor : n_neighbors 1,2,3,5,7,10,15,20 ; weights uniform, distance
+- SVR (kernel rbf) : C 1,10,100,1000,10000,100000 ; gamma 0.0001,0.001,0.01,0.1,1
+- RandomForestRegressor(random_state=0) : n_estimators 100,300 ; max_depth None,5,10 ; min_samples_leaf 1,3,5
+- GradientBoostingRegressor(random_state=0) : n_estimators 100,300,500 ; learning_rate 0.02,0.05,0.1,0.2 ; max_depth 2 à 6
+Tableau trié par RMSE validation : meilleurs paramètres, CV RMSE moyenne ± écart-type, RMSE train, RMSE validation, gain par rapport à la baseline. Graphique en barres CV vs validation avec une ligne pour la baseline. Applique la règle et annonce le modèle choisi. Pour le SVR, trace la heatmap du RMSE CV pour chaque (C, gamma) et vérifie que le meilleur point n'est pas au bord de la grille.
+
+PROMPT 6 - FEATURE SELECTION ET ANALYSE D'ERREUR
+Sur le modèle choisi à l'étape 5 avec ses hyperparamètres :
+- teste 3 méthodes de feature selection dans le pipeline (scaler -> sélection -> modèle), avec la même GroupKFold :
+  filter : SelectKBest(partial(mutual_info_regression, random_state=0)), k = 5,10,15,20,25
+  wrapper : RFE(LinearRegression()), n_features_to_select = 5,10,15,20,25
+  embedded : SelectFromModel(Lasso(max_iter=10000)), 5 valeurs d'alpha (par exemple 0.01, 0.1, 1, 5, 10)
+- courbe du RMSE CV en fonction du nombre d'entrées pour chaque méthode, avec une ligne pour le modèle sur les 25 entrées
+- règle : on garde une sélection seulement si elle baisse le RMSE ; vérifie sur la validation ; affiche les colonnes retirées par le Lasso
+- analyse d'erreur sur la validation : scatter prédit vs réel baseline et modèle choisi côte à côte, RMSE par famille pour les deux, et les 5 plus grosses erreurs (avec Sl. No. d'origine)
+- écris les limites (taille, groupes rares, validation vs CV)
+
+PROMPT 7 - ÉVALUATION FINALE
+Ne change plus aucun choix.
+- réentraîne le modèle final et la baseline sur train + validation, puis évalue-les une seule fois sur le test (RMSE, RMSE/moyenne, R²)
+- tableau qui compare CV, validation et test pour les deux
+- même modèle entraîné sur le train seul, évalué sur le test, pour voir l'effet de la quantité de données
+- pour comparer seulement (sans changer le choix), évalue aussi tous les autres modèles réglés sur le test, avec un graphique validation vs test
+- RMSE par famille sur le test, erreur moyenne par famille, scatter prédit vs réel ; regarde les 2 plus grosses erreurs et compare les entrées et la Fatigue des aciers voisins dans le fichier d'origine
+
+PROMPT 8 - INTERPRÉTATION ET CONCLUSION
+- prends un acier trempé-revenu du test qui a 3 essais à 3 TT différents. Fais varier une seule entrée à la fois : TT de 420 à 680 °C, puis C de 0.2 à 0.6 %, et trace la prédiction du modèle final (avec les vrais essais en points pour TT). Donne la pente en MPa/°C et en MPa par 0.1 % de C, et dis si c'est cohérent avec la métallurgie
+- écris une fonction predict_fatigue(entrées) et montre un exemple sur un acier cémenté du test, puis avec une TT modifiée
+- conclusion : réponse à la question de départ avec les chiffres du test, limites, et 3-4 pistes d'amélioration
