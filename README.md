@@ -1,29 +1,40 @@
-# Tensile Response Prediction using ML
+# Steel Fatigue Strength Prediction using ML
 
-A Machine Learning surrogate model to predict the tensile mechanical response (breaking load/stress) of round structural steel specimens directly from geometric parameters and material constants. 
+A Machine Learning model to predict the fatigue strength of steels directly from their chemical composition and heat treatment, to avoid long fatigue tests (10^7 cycles).
 
 ## Project Overview
 
-* **Objective:** Predict tensile failure response directly from specimen geometry and material constants to replace time-consuming physical testing.
-* **Dataset:** EPFL RESSLab Database (~350 uniaxial tensile tests across 11 structural steel grades).
-* **Task Type:** Supervised Regression ($X \in \mathbb{R}^7 \to Y$).
-* **Features ($X$):** Specimen diameter ($d$), slenderness ratio ($L_0/d$), shoulder radius ($R$), Young's Modulus ($E$), yield strength ($\sigma_y$), isotropic hardening parameter ($Q$), isotropic hardening rate ($b$).
-* **Target ($Y$):** Rupture stress / force ($\hat{y}$).
+* **Objective:** Predict the fatigue strength of a steel from its composition and heat treatment, to help choose a steel before doing the slow and expensive fatigue tests.
+* **Dataset:** NIMS MatNavi fatigue database, from Kaggle ([Steel Fatigue Strength Prediction](https://www.kaggle.com/datasets/chaozhuang/steel-fatigue-strength-prediction), Agrawal et al. 2014). It has 437 fatigue tests on 155 different steels, in 3 families: normalized, hardened and tempered, and carburized.
+* **Task Type:** Supervised regression (25 inputs → 1 output).
+* **Features (X):** 25 inputs in 3 groups:
+  * chemical composition: C, Si, Mn, P, S, Ni, Cr, Cu, Mo
+  * heat treatment: temperatures, times and cooling rates of normalizing, hardening, carburizing, diffusion, quenching and tempering
+  * reduction ratio and inclusions: RedRatio, dA, dB, dC
+* **Target (Y):** Rotating bending fatigue strength at 10^7 cycles (MPa).
+* **Method:**
+  * The data are split train / validation / test (70 / 15 / 15) by steel and stratified by family, to avoid data leakage.
+  * The baseline is a linear regression.
+  * 7 models are tuned with GridSearchCV and GroupKFold.
+  * The final model is tested once on the test set.
+* **Result:** the final model is an SVR. Its test error is 29.3 MPa (5.3% of the mean, R² = 0.968), against 42.9 MPa for the baseline.
 
 ## Repository Structure
 
 ```text
 ML_Project/
-├── requirements.txt            # Package dependencies
+├── requirements.txt                    # Package dependencies
 ├── notebooks/
-│   └── project_pipeline.ipynb  # Main project notebook (data engineering, baseline & models)
+│   ├── ML_project_fatigue_full.ipynb   # Main project notebook (data preparation, baseline, models, final evaluation)
+│   ├── Kaggledata.csv                  # Raw dataset
+│   └── fatigue_clean.csv               # Cleaned dataset (created by the notebook)
 ├── report/
-│   └── Report_ML_poject.pdf     # Technical report
+│   └── Report_ML_project.pdf           # Technical report
 ├── ai_governance/
-│   ├── CONTRIBUTIONS.md        # Team ownership matrix
-│   ├── PROMPT_LOG.md           # Prompt engineering log
-│   └── AI_AUDIT.md             # AI error audit log
-└── README.md                   # Project overview
+│   ├── CONTRIBUTIONS.md                # Team ownership matrix
+│   ├── PROMPT_LOG.md                   # Prompt engineering log
+│   └── AI_AUDIT.md                     # AI error audit log
+└── README.md                           # Project overview
 ```
 
 ## AI Governance
@@ -31,5 +42,5 @@ ML_Project/
 Located in `/ai_governance`:
 
 * `CONTRIBUTIONS.md`: Pipeline module ownership per group member.
-* `PROMPT_LOG.md`: Log of constrained LLM prompts used.
-* `AI_AUDIT.md`: Audit of caught AI logic errors and verified fixes.
+* `PROMPT_LOG.md`: Log of the LLM prompts used.
+* `AI_AUDIT.md`: Audit of AI use, caught AI errors and verified fixes.
