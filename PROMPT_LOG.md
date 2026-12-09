@@ -74,4 +74,4 @@ regarde si on peut enlever des entrées avec de la feature selection pour améli
 
 on passe à l'évaluation finale sur le test avec le meilleur modèle, compare avec la baseline et avec les autres modèles. regarde aussi les plus grosses erreurs et essaie de comprendre d'où elles viennent
 
-pour finir vérifie si le modèle est cohérent avec la physique, par exemple en faisant varier la température de revenu ou le carbone. fais une petite fonction pour prédire la fatigue d'un nouvel acier
+vérifie si le modèle est cohérent avec la physique, par exemple en faisant varier la température de revenu ou le carbone. fais une petite fonction pour prédire la fatigue d'un nouvel acier
