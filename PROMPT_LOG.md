@@ -57,52 +57,21 @@ first, before answering, check that you are able to open this notebook, do you'r
 
 # Prompt Log
 
-
-
-reel
-« trouve moi un sujet pour le travail de groupe en lien avec ma majeure, avec des dataset de qualité et complet disponible et gratuit »
-« on voudrait creer un modèle qui prédit la reaction de l'étirement d'une eprouvette (barre avec forme specifique), qui se train sur des test existant avec des eprouvette de materiaux, forme, longueur et autre parametre differents, et qui par la suite prédit comment va se comporter l'etirment d'une eprouvette. Trouve des dataset qui corresponde a notre problème »
-« excellent donne moi les liens des datasets que tu recommande »
-« https://resslab-hub.epfl.ch/materials/cyclic-coupons Que penses tu de ce dataset ? »
-« comment le telecharger »
-« voici le dossier clean data dit moi ce que t'en penses »
-« fait les objectif de la week 1 du projet pour présenter notre projet avec /style-rendu-td »
-« tu as les consigne, je t'ai mit le dossier avec tout les TD de machine learning pour que tu sache ce qu'on a vu. Fait le code du TD dans un jupiter notebook, avec une démarche purement protocolaire, en testant plusieur algo et en choisissant le meilleur de facon rationnelle, sans intuition de ta part. Comment te code dans des sections texte pour qu'on puisse le comprendre. […] Si tu as des questions tu demandes »
-« On va changer de sujet et de problématique car notre sujet n'as pas les données dont nous avons besoin. Va sur kaggle ou hugging face, cherche parmi les dataset les plus complets, deduis en une problématique qui peut etre modéliser avec et donne moi celle les plus simple et qui colle le plus a ma majeure »
-« est ce que tu valide ce csv pour notre sujet ? »
-« fait le travail de la week 2 en respectant le process, tu peux le documenter pour le rapport, tu connais les TD fait au plus simple tout en répondant à la consigne, pas de formule inconnues, d'idée tombée du ciel, applique simplement le protocole. si tu as un doute ou une question tu me demande »
-« Est ce que tu peux remplacer ces 2 outils par des outils qu'on a vu en cours dans les TD précedent. Rajoute des section texte pour expliquer et conclure chaque etape, justifier les choix et presenter les resultat »
-« on continue fait la week 3 de la meme manière en respectant le process […] »
-« fait pareil pour la week 4 »
-« regroupe les différentes week en un seul fichier avec tout le process »
-« dans le notebook, redige avec /humaniseur et avec la redaction de /style-rendu-td. Fais bien le minimum en justifiant juste ce qu'il faut dans les parties texte, sans abusé pour que ca soit bien crédible. »
-
-
-
-PROMPT 0
 je dois faire un projet de machine learning ou le but est de modeliser la resistance a la fatigue d'un acier. Je t'ai mit le dossier avec le dataset et les consignes, tu vas m'aider a coder le notebook python
 
-PROMPT 1
 On va commencer par verifier la qualité des données dans le notebook. charge le csv, affiche la taille du dataset, le nombre de valeur manquante et de doublon. Regarde aussi si il y a des lignes qui ont les meme input mais pas la meme sortie. pour chq colonne affiche le min la moyenne et le max
 
 
-PROMPT 2
 Ensuite fait l'analyse  de la répartition des différents metaux, sachant qu'il y a 3 famille avec les acier cémenté les trempé et normaux.
 
-PROMPT 3
 pour le nettoyage enleve la première ligne avec le nom des colonnes. split en 70 15 15 pour la train validation et test en groupant bien par acier et en stratifiant par famille d'acier.
 
-PROMPT 4
 on passe a la baseline qui est une regression linéaire, il faut renvoyer le RMSE, RMSE/moy et r carre.
 
-PROMPT 5
 on va maintenant tester plusieurs modèles de régression, règle les hyperparamètres avec une grid search et une cross validation qui garde bien les aciers groupés. choisis le meilleur sur la validation et ne touche pas au test
 
-PROMPT 6
 regarde si on peut enlever des entrées avec de la feature selection pour améliorer le modèle. et fais une analyse des erreurs pour voir où le modèle se trompe le plus, toujours par famille d'acier
 
-PROMPT 7
 on passe à l'évaluation finale sur le test avec le meilleur modèle, compare avec la baseline et avec les autres modèles. regarde aussi les plus grosses erreurs et essaie de comprendre d'où elles viennent
 
-PROMPT 8
 pour finir vérifie si le modèle est cohérent avec la physique, par exemple en faisant varier la température de revenu ou le carbone. fais une petite fonction pour prédire la fatigue d'un nouvel acier
